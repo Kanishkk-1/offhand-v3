@@ -1,4 +1,4 @@
-/* Real documents. Closed until every line on the /data page has an answer: see DATA in settings.js.
+/* Real documents. Closed while DOCUMENTS_OPEN in settings.js is false.
    own: the AI reads one document, and the draft is shown and emailed to the visitor. The file is not stored here.
    teardown: up to three documents go to our inbox.
    desk: your own desk at /desk. Only works on your computer, with `npm run dev`. */

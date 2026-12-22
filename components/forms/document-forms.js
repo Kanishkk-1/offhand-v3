@@ -1,6 +1,6 @@
 'use client';
-/* The two forms about a visitor's own documents. `open` comes from settings.js: until every answer on the /data page is filled in, neither of them
-   takes a file. They then only ask where to write, and we reply with how to send it. */
+/* The two forms about a visitor's own documents. `open` is DOCUMENTS_OPEN in settings.js. While it is false, neither of them
+   takes a file. They only ask where to write, and we reply with how to send it. */
 import Link from 'next/link';
 import { useState } from 'react';
 import { flushSync } from 'react-dom';

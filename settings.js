@@ -1,4 +1,4 @@
-/* Everything only you can fill in, in one place. While something is empty, the site shows a marked gap or leaves that part out.
+/* Everything only you can decide, in one place.
    Passwords and keys do not belong here, because parts of this file reach the visitor's browser. They go in .env.local: see .env.example. */
 
 export const SITE = {
@@ -8,11 +8,10 @@ export const SITE = {
   call: 'thirty',                // how many minutes a call takes, in words. Keep it the same as in Calendly
 };
 
-// For the privacy page
+// For the privacy page. These are promises to visitors, so keep to them
 export const COMPANY = {
-  name: '',           // the registered name of the business, as on the Udyam certificate
-  address: '',        // the registered address
-  keepMessages: '',   // how long you keep what people send through the forms, for example '12 months'
+  about: 'a small business in India, registered under the government’s MSME scheme (Udyam number UDYAM-UP-28-0257521)',
+  keepMessages: 'We delete your messages 12 months after we last heard from you. If you become a customer, we keep them while we work together, and longer only where the law asks for it.',
 };
 
 // Real ones only, each with the number or date that proves it
@@ -20,23 +19,17 @@ export const BADGES = [
   { name: 'Udyam MSME registration', detail: 'UDYAM-UP-28-0257521' },
 ];
 
-/* The "Your documents" page. Write an answer in `a` only when it is true.
-   The site takes no real documents while one of these is empty. Once every line has an answer, the two upload forms open by themselves.
-   The suggestions fit the way the site is built. Change whatever is not true for you. */
+/* The "Your documents" page. These are promises too: change an answer the day it stops being true. */
 export const DATA = [
-  // Suggestion: 'In our own mailbox at (your mail provider), in (country). The instant reader on the demo page does not store your file.'
-  { q: 'Where files are stored', need: 'storage provider and country', a: '' },
-  // Suggestion: 'Claude, made by Anthropic in the United States. By default Anthropic does not train its AI on documents sent this way.'
-  { q: 'Which AI service reads them', need: 'provider name, and whether it trains on your data', a: '' },
-  // Suggestion: 'We delete them (30) days after the work is done. Anthropic deletes its copy after 30 days, unless a safety check or the law makes it keep one longer.'
-  { q: 'How long files are kept', need: 'number of days', a: '' },
-  // Suggestion: 'The person you talk to and the engineer working on your documents. Nobody else.'
-  { q: 'Who can open them', need: 'names or roles', a: '' },
-  // Suggestion: 'Write to team@offhand.tech. We delete them within (two) working days and write back when it is done.'
-  { q: 'How to have them deleted', need: 'email address, and how fast it happens', a: '' },
-  // Suggestion: 'What the AI read, what it flagged, who approved it and when.'
-  { q: 'What is recorded', need: 'fields read, approvals, changes', a: '' },
-  // Suggestion: 'A filled-in supplier questionnaire, a quality agreement, and the validation test cases with their results.'
-  { q: 'What your quality team can ask for', need: 'supplier questionnaire, quality agreement, validation test cases and results', a: '' },
+  { q: 'Where files are stored', a: 'In our own mailbox at Zoho Mail, in India. This website does not store files.' },
+  { q: 'Which AI service reads them', a: 'Claude, made by Anthropic in the United States. By default Anthropic does not train its AI on documents sent this way.' },
+  { q: 'How long files are kept', a: 'We delete them 30 days after the work is done. Anthropic deletes its copy after 30 days, unless a safety check or the law makes it keep one longer.' },
+  { q: 'Who can open them', a: 'The person you talk to and the engineer working on your documents. Nobody else at Offhand.' },
+  { q: 'How to have them deleted', a: `Write to ${SITE.email}. We delete them within two working days and write back when it is done.` },
+  { q: 'What is recorded', a: 'The draft we send you, what the AI flagged on it and what you answered. That stays in our emails with you.' },
+  { q: 'What your quality team can ask for', a: 'Send us your supplier questionnaire and we will fill it in before you send any document. If we don’t have something you need, we will say so.' },
 ];
-export const DOCUMENTS_OPEN = DATA.every(line => line.a.trim());
+
+/* false: the two document forms only ask where to write, and we reply with how to send the file.
+   true: visitors can upload real documents. Those then also pass through Resend, which keeps a copy for 30 days, so add that to the answers above first. */
+export const DOCUMENTS_OPEN = false;

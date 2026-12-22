@@ -664,7 +664,7 @@ export const POSTS=[
 <h2>When something goes wrong</h2>
 <ul><li><b>8. Where do my documents go, and who can see them?</b> Ask for the name of every company that touches them.</li><li><b>9. Who do I call, and what is their name?</b> A support inbox is not an answer.</li></ul>
 <p class="pull">If a question gets a paragraph instead of an answer, ask it again.</p>
-<p>Offhand’s own answers are on the <a href="/how-it-works">How it works</a> and <a href="/data">Your documents</a> pages. Where an answer is not final yet, the page says so.</p>`},
+<p>Offhand’s own answers are on the <a href="/how-it-works">How it works</a> and <a href="/data">Your documents</a> pages.</p>`},
  {slug:'reading-is-easy',title:'Reading the document is the easy part',date:'December 9, 2026',read:'3 min read',
   sum:'Why “it extracts the data” is not the feature that saves you money, and what to look for instead.',
   body:`<p>Reading a clean, typed purchase order is no longer the hard part for software. So a demo where the fields fill in by themselves tells you less than it seems to.</p>

@@ -18,7 +18,7 @@ Offhand is an AI paperwork service. The AI reads a document, checks it against t
 | Where | What it holds |
 |---|---|
 | `content.js` | All the words and data: industries, services, sample documents, questions, client reviews, articles. Start here for any text change |
-| `settings.js` | Everything only Kanishk can fill in: address of the site, email, Calendly link, length of a call, business name, badges, the answers on `/data` |
+| `settings.js` | Everything only Kanishk can decide: address of the site, email, Calendly link, length of a call, badges, the promises on `/data` and `/privacy`, whether uploads are open |
 | `.env.local` | The keys. Never put it online |
 | `app/` | The pages. The folders are the addresses: `app/about/page.js` is `/about`. A `[slug]` folder makes one page for each entry in `content.js` |
 | `app/layout.js` | What every page shares: fonts, menu and footer. The tab icon and the picture for shared links are the image files next to it |
@@ -54,7 +54,7 @@ Offhand is an AI paperwork service. The AI reads a document, checks it against t
 - `read()` in `lib/engine.js` gets a page and the customer's records, and gives back fields, checks, one question and one or two drafts. It uses Claude Opus 5.6, and another Claude model steps in if that one turns a page down by mistake.
 - `secondLook()` doesn't trust the answer. It looks every quote up again. Words that aren't on the page become a blank, and a check only stays green when both quotes are found. For drugs, test kits and devices it drops any answer that would release something. Keep it.
 - It stops at patient details, export-controlled papers and pages nobody could read.
-- Visitors can only change the marked words of a made-up sample. Real documents are closed until every line of `DATA` in `settings.js` has an answer. Then both upload forms open by themselves.
+- Visitors can only change the marked words of a made-up sample. Uploading real documents is closed while `DOCUMENTS_OPEN` in `settings.js` is false.
 - It isn't connected to any customer's inbox or software yet.
 
 ## How the code works
@@ -87,7 +87,7 @@ Offhand is an AI paperwork service. The AI reads a document, checks it against t
 ## Still to do
 
 1. **Spending limits.** Put a monthly limit on the Claude and Resend accounts, then run `npm run check-ai`.
-2. **Gaps.** Fill in `settings.js`. Every `[square bracket]` on the site comes from there.
-3. **File uploads.** Do not accept real customer documents until storage, access and deletion are decided and written on the `/data` page.
+2. **Promises.** Kanishk asked Claude to write the answers on `/data` and the 12 months on `/privacy`, and has to keep to them.
+3. **File uploads.** Closed. Kanishk decides when to set `DOCUMENTS_OPEN` to true. The note next to it says what to change first.
 4. **Privacy page.** It says what the site does today, so change it when that changes, for example when visitor counting is added.
 5. **Safari.** The site has not been tried on an iPhone or a Mac.

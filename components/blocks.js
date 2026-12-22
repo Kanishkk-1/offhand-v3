@@ -8,9 +8,6 @@ export const Html = ({ as: Tag, html, ...rest }) => <Tag {...rest} dangerouslySe
 // The blinking eye. The pupil follows the pointer, see shell.js
 export const Eye = ({ follow = true }) => <span className="eye" data-eye={follow ? '' : undefined} aria-hidden="true"><i /></span>;
 
-// A gap only Offhand can fill, shown in [square brackets]. Never make one up
-export const Ph = ({ children }) => <span className="ph">{`[${children}]`}</span>;
-
 // `sub` leaves room for the on-this-page strip under the menu
 export const Page = ({ sub, children }) => <main id="view" className={sub ? 'has-sub enter' : 'enter'}>{children}</main>;
 
