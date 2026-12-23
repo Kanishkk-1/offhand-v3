@@ -50,7 +50,7 @@ export function BookForm() {
             <Field label="Day and time you’d like" id="f-slot" err={errs.slot || ''}><Answer name="slot" id="f-slot" placeholder="e.g. Tuesday at 3 in the afternoon" /></Field>
           </>}
           <Trap /><NotSent error={mail.error} form="book" answers={told} />
-          <div><button className="btn" disabled={mail.busy}>{mail.busy ? 'Sending…' : 'Ask for a call'}</button></div>
+          <div><button className="btn" disabled={mail.busy}>{mail.busy ? 'Sending…' : 'Find me a time'}</button></div>
         </form>
       )}
     </div>

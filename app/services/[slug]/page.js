@@ -27,7 +27,7 @@ export default async function ServicePage({ params }) {
   return (
     <Page sub>
       <Phead h={s.h} p={s.p} eye={false} crumb={<><Link href="/services">What it does</Link>{` / ${s.name}`}</>}>
-        <div className="row-btns"><Btn href="/start" kind="hi">{`Start with ${s.name.toLowerCase()}`}</Btn><Btn href="/demo" kind="ghost">Try the demo</Btn></div>
+        <div className="row-btns"><Btn href="/start" kind="hi">{`Get a plan for my ${s.mine}`}</Btn><Btn href="/demo" kind="ghost">Try it on a sample</Btn></div>
         <span className="over on-table" aria-hidden="true"><Eye /></span>
         <dl className="meta">{[['Comes in', s.a], ['Checked against', s.b], ['You get', s.c], ['Running in', '2 to 4 weeks']].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </Phead>

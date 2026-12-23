@@ -25,7 +25,7 @@ export default function Home() {
         <div>
           <h1>Hire an <mark>AI hand</mark> for&nbsp;your <em>paperwork.</em></h1>
           <p className="lede">Offhand is AI that reads the quotes, orders, invoices and certificates landing in your inbox. It checks every line against your own prices and rules, then leaves a finished draft on your desk. You look it over and say yes.</p>
-          <div className="row-btns"><ScrollButton to="h-find">Find your industry</ScrollButton><ScrollButton to="h-hours" className="btn ghost">Count your hours</ScrollButton></div>
+          <div className="row-btns"><ScrollButton to="h-find">See it in my line of work</ScrollButton><ScrollButton to="h-hours" className="btn ghost">See the hours I’d get back</ScrollButton></div>
           <ul className="sure"><li>Running in 2 to 4 weeks</li><li>No new software to learn</li><li>Nothing goes out without your OK</li></ul>
         </div>
         <Ask asks={MIXED_ASKS} />

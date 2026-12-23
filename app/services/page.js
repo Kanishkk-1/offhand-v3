@@ -22,7 +22,7 @@ export default function ServicesPage() {
               <p>{`${s.a} `}<b>→</b>{` ${s.b} `}<b>→</b>{` ${s.c}`}</p><span className="arr" aria-hidden="true">→</span>
             </Link>
           ))}</div>
-          <div className="notice" style={{ marginTop: 44, maxWidth: 800 }}><h3>Don’t see yours?</h3><p>If it arrives often and somebody compares it with something, it probably fits. Tell us what it is and you will get a straight yes or no.</p><p><Btn href="/start" kind="sm">Describe your document</Btn></p></div>
+          <div className="notice" style={{ marginTop: 44, maxWidth: 800 }}><h3>Don’t see yours?</h3><p>If it arrives often and somebody compares it with something, it probably fits. Tell us what it is and you will get a straight yes or no.</p><p><Btn href="/start" kind="sm">Get a straight yes or no</Btn></p></div>
         </Band>
         <Band bg="sky" tab="What you may have tried"><Hd h="What happens <em>when…</em>" p="Four ways to deal with the same pile of paper." /><WhenTable /></Band>
         <DeskBand bg="paper" tab="Watch one go through" h="Watch the AI <mark>do one.</mark>" p="Scroll slowly." docs={['rfq', 'po', 'inv', 'coi']} />

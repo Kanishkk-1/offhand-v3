@@ -8,6 +8,7 @@ import { Answer, checkWho, Field, SentBox, Who } from './fields';
 import { NotSent, Trap, useSend } from './send';
 
 const STEPS = ['Your paperwork', 'How much', 'You'];
+const NEXT = ['Next: how much arrives', 'Next: where to send it', 'Put my plan together'];   // the button under each step
 
 export function StartForm({ trades }) {
   const { startRun } = useSite();
@@ -79,7 +80,7 @@ function Steps({ trades }) {
       </>}
       <div className="form-nav">
         {step > 0 ? <button type="button" className="btn sm ghost" onClick={() => go(step - 1)}>Back</button> : <span />}
-        {step < 2 ? <button type="button" className="btn sm" onClick={() => go(step + 1)}>Next</button> : <button className="btn sm" disabled={mail.busy}>{mail.busy ? 'Sending…' : 'Send it'}</button>}
+        {step < 2 ? <button type="button" className="btn sm" onClick={() => go(step + 1)}>{NEXT[step]}</button> : <button className="btn sm" disabled={mail.busy}>{mail.busy ? 'Sending…' : NEXT[step]}</button>}
       </div>
     </form>
   );

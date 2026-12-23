@@ -142,9 +142,10 @@ export const NOTES={
 };
 
 /* ---------- the four services ----------
+   mine: the word on its button, "Get a plan for my quotes".
    checks: [paper title, [[key,line,kind,pen note]...], [[key,question,rule,example]...]] */
 export const SERVICES=[
- {slug:'quotes',name:'Quote drafting',line:'RFQ in. Draft quote out.',
+ {slug:'quotes',name:'Quote drafting',mine:'quotes',line:'RFQ in. Draft quote out.',
   title:'AI quote drafting: RFQ in, draft quote out',
   desc:'The AI reads each request, finds what you charged last time, sets it next to today’s price list and writes the quote in your format. You set the price.',
   h:'The AI drafts the quote. <em>You set the price.</em>',
@@ -157,7 +158,7 @@ export const SERVICES=[
     ['cust','Do we know this customer?','The sender is matched to your customer list, with their terms.','Brightwell Pumps is on file at net 30. Passes.'],
     ['mat','Do we have the material?','Material and finish are compared with what you stock or can buy.','6061-T6 bar is in stock. Passes.'],
     ['due','Can we make the date?','The date they want is compared with your normal lead time.','January 30 is inside three weeks. Passes.']]]},
- {slug:'orders',name:'Order entry',line:'PO in. Order ready to post.',
+ {slug:'orders',name:'Order entry',mine:'orders',line:'PO in. Order ready to post.',
   title:'AI order entry: PO in, order ready to post',
   desc:'The AI reads each PO, matches customers and items to your records and prices it from the contract. Lines that don’t add up are marked. You post the order.',
   h:'The AI keys the order. <em>You post it.</em>',
@@ -170,7 +171,7 @@ export const SERVICES=[
     ['buyer','Is this buyer allowed to order?','The sender is matched to the people each customer has approved.','J. Okafor is on the Kester list. Passes with no one having to look.'],
     ['date','Can we make the date?','The date they want is compared with your normal lead time for each item.','February 6 is inside the lead time for elbows. Passes.'],
     ['dup','Have we had this one already?','PO numbers and near copies are compared with what came in before.','no other PO 88213 this year. Passes.']]]},
- {slug:'invoices',name:'Invoice matching',line:'Bill in. Pay it or hold it.',
+ {slug:'invoices',name:'Invoice matching',mine:'invoices',line:'Bill in. Pay it or hold it.',
   title:'AI invoice matching: pay it or hold it',
   desc:'Every bill compared with what was agreed and what showed up. Anything extra is held, with the documents attached and a note saying why. You approve.',
   h:'The AI checks the bill. <em>You pay it or hold it.</em>',
@@ -183,7 +184,7 @@ export const SERVICES=[
     ['load','Did the work happen?','The bill is tied to a signed delivery ticket, POD or receiver.','load 30418 has a signed POD. Passes.'],
     ['lift','Are the extras allowed?','Extra charges are compared with the ones you accepted up front.','liftgate was on the rate con at $75.00. Passes.'],
     ['dup','Have we paid this already?','Invoice numbers, amounts and dates are compared with past payments.','no earlier invoice 5521 from this carrier. Passes.']]]},
- {slug:'checks',name:'Document checking',line:'Certificate in. Pass or fail out.',
+ {slug:'checks',name:'Document checking',mine:'documents',line:'Certificate in. Pass or fail out.',
   title:'AI document checking: pass, fail or missing',
   desc:'Certificates, policies, batch records and packets read against your spec, contract or checklist. You get a short list of what passes, fails or is missing.',
   h:'The AI reads the fine print. <em>You sign off.</em>',

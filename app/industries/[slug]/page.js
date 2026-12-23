@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
 
 const PARTS = [
   ['s-say', 'Sound familiar?'], ['s-flow', 'How the work moves'], ['s-watch', 'Watch one'], ['s-try', 'Try it'], ['s-docs', 'Your paperwork'],
-  ['s-hours', 'Your hours'], ['s-sys', 'Your software'], ['s-q', 'Questions'], ['s-start', 'Get started'],
+  ['s-hours', 'Your hours'], ['s-sys', 'Your software'], ['s-q', 'Questions'], ['s-start', 'Your plan'],
 ];
 
 export default async function IndustryPage({ params }) {
@@ -33,7 +33,7 @@ export default async function IndustryPage({ params }) {
   return (
     <Page sub><div style={{ '--c': i.c, '--cd': i.cd, '--accent': i.cd }}>
       <Phead className="ind" h={i.h} p={i.p} crumb={<><Link href="/industries">Industries</Link>{` / ${i.n}`}</>} side={<Ask asks={i.asks} />}>
-        <div className="row-btns"><ScrollButton to="s-start">Start with one document</ScrollButton><ScrollButton to="s-hours" className="btn ghost">Count your hours</ScrollButton></div>
+        <div className="row-btns"><ScrollButton to="s-start">Pick what comes off my desk</ScrollButton><ScrollButton to="s-hours" className="btn ghost">See the hours I’d get back</ScrollButton></div>
         <p className="for" style={{ margin: '28px 0 0' }}><Art name={i.art} /><span>{`For ${i.who}`}</span></p>
       </Phead>
       <Sub name={i.n} parts={PARTS} />
@@ -65,7 +65,7 @@ export default async function IndustryPage({ params }) {
           </div>
         </Band>
         <Band bg="white" tab="Questions" id="s-q"><Split h="Asked by people <em>in your line of work</em>"><Faq items={[...i.faq, FAQ[5], FAQ[6], FAQ[4]]} /></Split></Band>
-        <Band bg="yellow" tab="Get started" id="s-start"><div className="cols">
+        <Band bg="yellow" tab="Your plan" id="s-start"><div className="cols">
           <div>
             <Hd h="Start with <mark>one document.</mark>" p="Three short steps. You get a plan and a start date back." />
             <List items={i.reg

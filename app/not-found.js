@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <Page>
       <Phead h="That page <mark>isn’t here.</mark>" p="The address may have a typo in it, or the page may have moved.">
-        <div className="row-btns"><Btn href="/" kind="hi">Go to the home page</Btn><Btn href="/industries" kind="ghost">Find your industry</Btn></div>
+        <div className="row-btns"><Btn href="/" kind="hi">Go to the home page</Btn><Btn href="/industries" kind="ghost">See it in my line of work</Btn></div>
       </Phead>
     </Page>
   );

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-const LINKS = [['/demo', 'Demo'], ['/calculator', 'Hours calculator'], ['/how-it-works', 'How it works'], ['/articles', 'Articles'], ['/about', 'About'], ['/book', 'Talk to us']];
+const LINKS = [['/demo', 'Demo'], ['/calculator', 'Hours calculator'], ['/how-it-works', 'How it works'], ['/articles', 'Articles'], ['/about', 'About']];
 
 export function Menu({ industries, services }) {
   const path = usePathname();
@@ -40,7 +40,7 @@ export function Menu({ industries, services }) {
         {dropdown('/industries', 'Industries', 'dd-ind', industries)}
         {dropdown('/services', 'What it does', 'dd-svc', services)}
         {LINKS.map(([href, label]) => <Link href={href} aria-current={current(href)} key={href}>{label}</Link>)}
-        <Link className="btn sm" href="/start" style={{ marginLeft: 8 }}>Get started</Link>
+        <Link className="btn sm" href="/start" style={{ marginLeft: 8 }}>Get a plan and a price</Link>
       </nav>
     </div></header>
   );

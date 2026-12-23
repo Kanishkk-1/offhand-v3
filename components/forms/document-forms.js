@@ -4,7 +4,6 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
-import { SITE } from '@/settings';
 import { Reading } from '../parts/reading';
 import { useSite } from '../site-state';
 import { Answer, BAD_EMAIL, Field, isEmail } from './fields';
@@ -56,8 +55,8 @@ export function TeardownForm({ open }) {
         {noFile && <p className="err" role="alert">{noFile}</p>}
       </> : <Field label="What kind of documents?" id="ft-what"><Answer name="what" id="ft-what" placeholder="e.g. purchase orders and supplier bills" /></Field>}
       <Trap />
-      <button className="btn" style={{ justifyContent: 'center' }} disabled={mail.busy}>{mail.busy ? 'Sending…' : open ? 'Send them over' : 'Have mine read'}</button>
-      <p>{open ? 'Black out anything private first.' : 'We’ll write back and tell you how to send them.'} Or <Link href="/book">{`book a ${SITE.call}-minute call`}</Link></p>
+      <button className="btn" style={{ justifyContent: 'center' }} disabled={mail.busy}>{mail.busy ? 'Sending…' : open ? 'Send them over' : 'Show me what it finds'}</button>
+      <p>{open ? 'Black out anything private first.' : 'We’ll write back and tell you how to send them.'} Or <Link href="/book">pick a time to talk</Link></p>
       <div className="out-msg" aria-live="polite">{sentTo && <Thanks>{`We’ll write to ${sentTo}.`}</Thanks>}</div>
       <NotSent error={mail.error} form="teardown" answers={told} />
     </form>
@@ -82,7 +81,7 @@ export function OwnDocumentForm({ open }) {
         : <Field label="What kind of document is it?" id="f-what"><Answer name="what" id="f-what" placeholder="e.g. a customer purchase order" /></Field>}
       <p className="eg" style={{ margin: 0 }}>{open ? 'PDF or photo, up to 4 MB. For Excel or Word, save it as a PDF first. Black out anything private.' : 'We’ll write back and tell you how to send it.'}</p>
       <Trap />
-      <div><button className="btn" disabled={mail.busy}>{mail.busy ? (open ? 'Reading…' : 'Sending…') : open ? 'Read my document' : 'Ask to try one'}</button></div>
+      <div><button className="btn" disabled={mail.busy}>{mail.busy ? (open ? 'Reading…' : 'Sending…') : open ? 'Read my document' : 'Try it on one of mine'}</button></div>
       <div className="out-msg" aria-live="polite">
         {out && !out.said.error && (open ? out.said.mailed && <p><b>A copy is on its way to {out.email}.</b></p> : <Thanks>{`We’ll write to ${out.email}.`}</Thanks>)}
         {open && mail.error && <div className="notice"><p><b>That didn’t work.</b> {UNREAD[mail.error] || 'Something went wrong on our side. Try again in a minute.'}</p></div>}

@@ -71,7 +71,7 @@ h1 mark,h2 mark{color:inherit;background:linear-gradient(var(--mk),var(--mk)) no
 .ddi.plain{grid-template-columns:minmax(0,1fr)}
 .burger{display:none;margin-left:auto;border:2px solid var(--ink);background:#fff;border-radius:8px;padding:7px 14px;font-weight:700}
 body[data-page=book] .menu,body[data-page=book] .burger{display:none}
-/* in one row the menu just fits the 1140px of a page (Linux draws letters in whole dots, which is wider). In a smaller window the links first get a little smaller, then they go behind the Menu button */
+/* in one row the menu fits the 1140px of a page with about 95px to spare. A second link next to its button would not fit. In a smaller window the links first get a little smaller, then they go behind the Menu button */
 @media(max-width:1214px){.menu>a:not(.btn),.ddb{font-size:16px}}
 @media(max-width:1174px){
  .burger{display:block}
@@ -158,6 +158,7 @@ body[data-page=book] .menu,body[data-page=book] .burger{display:none}
 .over.on-table{position:relative;display:block;height:0;right:auto;bottom:auto;font-size:210px}
 .over.on-table .eye{position:absolute;right:30px;top:-104px}
 @media(max-width:900px){.over.on-table{font-size:96px}.over.on-table .eye{right:10px;top:-24px}}
+@media(max-width:350px){.over.on-table{font-size:74px}}   /* keeps clear of the button beside it */
 /* on-this-page strip */
 .sub{position:sticky;top:66px;z-index:20;background:#fff;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-bottom:-2px}
 .sub .wrap{display:flex;gap:2px;align-items:center;height:50px;overflow-x:auto;scrollbar-width:none}
@@ -196,7 +197,9 @@ body:has(.hero) .nav>.wrap{max-width:none;padding:0 var(--edge)}
 .hero-grid>:first-child{container-type:inline-size}
 .hero h1{font-size:clamp(48px,max(min(9.15cqi,var(--room)/2.32),min(11.25cqi,var(--room)/3.34)),84*var(--u));margin-bottom:.28em}
 .hero .lede{font-size:clamp(19px,2.95cqi,12px + 9*var(--u));max-width:60ch;margin-top:0;text-wrap:pretty}
-.hero .row-btns .btn{font-size:calc(10px + 8*var(--u));padding:calc(13*var(--u)) calc(21*var(--u))}
+/* in a small window the buttons shrink with their column, so both stay on one row */
+.hero .row-btns{gap:min(14px,2cqi)}
+.hero .row-btns .btn{font-size:min(10px + 8*var(--u),3.2cqi);padding:calc(13*var(--u)) min(21*var(--u),8cqi - 25.5px)}
 .hero .sure{font-size:calc(10px + 8*var(--u))}
 .hero .row-btns,.hero .sure{margin-top:calc(27*var(--u))}
 .hero .ask{margin-block:-10px -20px}
@@ -469,6 +472,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:12px;min-width:0}
 .stepbar{display:flex;gap:10px 16px;flex-wrap:wrap;font-weight:700;color:var(--soft)}
 .stepbar b{color:var(--ink);background:var(--hi);padding:0 8px;border-radius:5px}
 .form-nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:430px){.form-nav{gap:8px}.form-nav .btn{padding:9px 11px;font-size:16px}}   /* so both buttons stay side by side on a phone */
 .notice{border:2px dashed var(--ink);background:#FFF8D9;color:var(--ink);border-radius:10px;padding:18px 20px;display:grid;gap:12px}
 .btn:disabled{opacity:.65;cursor:default}
 .trap{position:absolute;left:-9999px}

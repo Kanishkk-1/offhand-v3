@@ -72,6 +72,7 @@ Offhand is an AI paperwork service. The AI reads a document, checks it against t
 - The site speaks as Offhand, "we" and "us". Kanishk is named in two places only: under the client reviews, because that is the name those clients know, and on the about page, which Kanishk asked for. That page says in general words that Kanishk is an AI expert, and why Offhand was started. Keep it to that: no other personal details.
 - No prices on the site. Setup time is "2 to 4 weeks".
 - Short sentences and plain words. Use each trade's own terms.
+- Headings are Offhand talking. Buttons are the visitor answering, so each one says what comes back or the next small step: "Get a plan and a price", "Find me a time". Never "Get started", "Contact us" or "Submit". It has to be true of what happens after the click.
 - Every example is made up and says so on the page.
 - Medical devices, and pharma and diagnostics, promise a first read only. Offhand never signs or releases anything there. No patient records, complaint files or trial data in any industry.
 - Export-controlled (ITAR) drawings are turned away because Offhand is based in India.

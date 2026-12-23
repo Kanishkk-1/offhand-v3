@@ -75,7 +75,7 @@ export function Hours({ trades }) {
           <input id="h-rev" type="range" autoComplete="off" min="1" max="15" step="1" value={calc.rev} style={share(calc.rev, 1, 15)} onChange={e => { const rev = +e.target.value; setCalc(c => ({ ...c, rev })); }} />
           <b id="h-revn">{`${calc.rev} min`}</b>
         </span></label>
-        <button type="button" className="btn hi" onClick={start}>Start with these documents</button>
+        <button type="button" className="btn hi" onClick={start}>Get a plan for these</button>
         <ReportForm trade={trade} picks={picks} rev={calc.rev} report={report} setReport={setReport} />
       </aside>
     </div>
@@ -114,7 +114,7 @@ function ReportForm({ trade, picks, rev, report, setReport }) {
       <Answer name="email" id="h-mail" type="email" autoComplete="email" placeholder="you@yourcompany.com" />
       <Trap />
       <span className="err" role="alert">{err}</span>
-      <button className="btn ghost" disabled={mail.busy}>{mail.busy ? 'Sending…' : 'Send it'}</button>
+      <button className="btn ghost" disabled={mail.busy}>{mail.busy ? 'Sending…' : 'Send me a copy'}</button>
       <div className="rep-out">{report && <>
         <p style={{ marginTop: 12 }}>{report.sentTo ? <><b>Sent to {report.sentTo}.</b> If it isn’t there in a few minutes, look in your junk folder.</> : <><b>The email didn’t go out.</b> Here is your report, so you can copy it:</>}</p>
         <pre>{report.text}</pre><CopyButton className="btn ghost" key={report.text}>Copy the report</CopyButton>
