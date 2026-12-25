@@ -1,18 +1,18 @@
 /* Where the forms send their messages: to our inbox, to the newsletter list, or to the visitor who asked for the hours report. */
-import { asText, fieldsOf, isForm, subjectOf } from '@/lib/answers';
+import { asText, fieldsOf, isForm, isPhone, subjectOf } from '@/lib/answers';
 import { allow, clean, fromHere, isEmail, no } from '@/lib/guard';
 import { reportText } from '@/lib/hours';
 import { addReader, toTeam, toVisitor } from '@/lib/mail';
 import { calcTrades } from '@/lib/trades';
 import { SITE } from '@/settings';
 
-const LONGEST = { docs: 900, note: 3000 };   // every other answer is cut at 200 letters
+const LONGEST = { docs: 900, note: 3000, off: 3000 };   // every other answer is cut at 200 letters
 
 export async function POST(request) {
   if (+request.headers.get('content-length') > 30_000) return no('big');
-  const body = await request.json().catch(() => null), email = clean(body?.email, 254);
+  const body = await request.json().catch(() => null), custom = body?.form === 'custom', email = clean(custom ? body.reach : body?.email, 254);
   // `trap` is a box no person can see, so only robots fill it in
-  if (!body || body.trap || !fromHere(request) || !isEmail(email)) return no('bad');
+  if (!body || body.trap || !fromHere(request) || !(isEmail(email) || (custom && isPhone(email)))) return no('bad');
   if (!allow(request, 'mail', 8, 90)) return no('many');
   const wrong = await deliver(body, email);
   return wrong ? no(wrong) : Response.json({ ok: true });
@@ -23,9 +23,9 @@ function deliver(body, email) {
   if (body.form === 'news') return addReader(email);
   if (body.form === 'report') return report(body, email);
   if (!isForm(body.form)) return 'bad';
-  const answers = Object.fromEntries(fieldsOf(body.form).map(key => [key, clean(body[key], LONGEST[key] || 200, key === 'note')]));
+  const answers = Object.fromEntries(fieldsOf(body.form).map(key => [key, clean(body[key], LONGEST[key] || 200, key === 'note' || key === 'off')]));
   if ('name' in answers && !answers.name) return 'bad';
-  return toTeam({ subject: subjectOf(body.form, answers), text: asText(body.form, answers), from: email });
+  return toTeam({ subject: subjectOf(body.form, answers), text: asText(body.form, answers), from: isEmail(email) ? email : undefined });   // without an email there is nobody to reply to: the number is in the message
 }
 
 // Goes to whatever address was typed in, so it only holds our own words and numbers

@@ -718,3 +718,12 @@ body[data-page=start] .teardown,body[data-page=book] .teardown{display:none}
  .desk{height:auto}
  .desk-pin{position:static;height:auto;min-height:0;padding:10px 0}
 }
+
+/* ---- the switch to the custom side, on the home page. Its own styles over there are in custom.css */
+.hero:has(.side-tab){position:relative}
+.side-tab{position:absolute;z-index:5;top:0;right:var(--edge);display:flex;align-items:center;gap:12px;padding:7px 8px 8px 18px;background:#fff;border:2px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;box-shadow:4px 4px 0 var(--ink);font-size:16px;font-weight:700;line-height:1}
+.side-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;height:44px;padding:0;border:0;border-radius:99px;font:600 15.5px/1 var(--body);background:var(--grid);color:var(--soft)}
+.side-switch span{position:relative;z-index:1;padding:0 16px;text-align:center}.side-switch span:first-child{color:#fff}
+.side-switch .thumb{position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:99px;background:linear-gradient(110deg,#0B1C8C,#1238FF 40%,#8FA8FF 62%,#1238FF);background-size:240% 100%;transition:transform .6s cubic-bezier(.34,1.56,.64,1),background-position .9s}
+.side-switch:hover .thumb{transform:translateX(8%);background-position:100% 0}
+@media(max-width:900px){.side-tab{right:20px;padding-left:12px;font-size:14.5px}.side-switch{height:42px;font-size:14px}.side-switch span{padding:0 11px}.hero:has(.side-tab){padding-top:84px}}

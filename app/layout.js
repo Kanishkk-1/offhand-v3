@@ -4,7 +4,7 @@ import { Header } from '@/components/header';
 import { Shell } from '@/components/shell';
 import { SiteState } from '@/components/site-state';
 import { SITE } from '@/settings';
-import '@/site.css';
+import './styles.css';
 
 /* Next.js downloads the fonts when the site is built and serves them itself. The :root block in site.css says which one is used where.
    adjustFontFallback is off so that signs a font does not have, such as arrows, still come from the fallbacks listed there. */
@@ -26,7 +26,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={[head, body, mono, hand, logo].map(f => f.variable).join(' ')}>
-      <Shell><SiteState><Header />{children}<Footer /></SiteState></Shell>
+      <SiteState><Shell header={<Header />} footer={<Footer />}>{children}</Shell></SiteState>
     </html>
   );
 }

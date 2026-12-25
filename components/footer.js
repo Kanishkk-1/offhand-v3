@@ -29,6 +29,7 @@ export const Footer = () => (
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           <li><Link href="/book">Pick a time to talk</Link></li>
           <li><Link href="/start">Get a plan and a price</Link></li>
+          <li><a href="/custom">Not paperwork? See custom builds</a></li>
         </ul></div>
         <div className="news"><h3>One teardown a month</h3><p>One real kind of document, taken apart: what the AI reads, what it checks and where it gets stuck.</p><NewsForm /></div>
       </div>

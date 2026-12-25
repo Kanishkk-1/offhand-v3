@@ -13,6 +13,8 @@ The AI needs a Claude key and the forms need a Resend key. Copy `.env.example` t
 
 Offhand is an AI paperwork service. The AI reads a document, checks it against the customer's own records and leaves a draft. A person approves it. Readers are older business owners who are not technical.
 
+The site has a second side at `/custom`, for people who need something other than paperwork: AI, websites and software made to order. A switch on the home page leads there. The paperwork side is the main one and always opens first.
+
 ## Where things are
 
 | Where | What it holds |
@@ -29,12 +31,17 @@ Offhand is an AI paperwork service. The AI reads a document, checks it against t
 | `components/` | Menu, footer, industry drawings (`art.js`), client reviews and badges (`vouch.js`) |
 | `lib/engine.js` | The AI: its instructions, the call to Claude and the second look at its answer |
 | `lib/` | Also email (`mail.js`), spam limits (`guard.js`), scrolling and drawing, and lists worked out from `content.js` |
-| `site.css` | All styles, with the colours at the top |
+| `site.css` | All styles of the paperwork side, with the colours at the top |
+| `content-custom.js` | The words of the custom side: industries, services and client quotes |
+| `app/custom/`, `components/custom/`, `custom.css` | The custom side: its pages, its parts and its styles |
+| `components/crossing.js`, `components/side-switch.js`, `components/custom/portal.js` | The switch, and the ring that opens between the two sides |
+| `app/styles.css` | Keeps the styles of the two sides apart |
+| `public/films/` | The 3D animations, picture by picture |
 | `AGENTS.md` | A note Next.js writes for AI tools. It comes back every time `npm run dev` starts, so leave it |
 
 ## Addresses
 
-`/`, `/services`, `/industries`, `/demo`, `/calculator`, `/systems`, `/how-it-works`, `/articles`, `/about`, `/start`, `/book`, `/data` and `/privacy`, plus one page for each entry in `content.js`: `/services/quotes`, `/industries/machine-shops`, `/articles/first-read` and so on. The last part is the entry's `slug`. Any other address shows the "That page isn't here" page. A new general page also goes in `lib/pages.js`, for the sitemap.
+`/`, `/services`, `/industries`, `/demo`, `/calculator`, `/systems`, `/how-it-works`, `/articles`, `/about`, `/start`, `/book`, `/data` and `/privacy`, plus one page for each entry in `content.js`: `/services/quotes`, `/industries/machine-shops`, `/articles/first-read` and so on. The last part is the entry's `slug`. Any other address shows the "That page isn't here" page. A new general page also goes in `lib/pages.js`, for the sitemap. The custom side has `/custom`, `/custom/industries` with a page for each trade, `/custom/build`, `/custom/the-96`, `/custom/clients` and `/custom/start`.
 
 `/desk` is Kanishk's own: drop in a customer's document and records, and the AI reads them. It only exists with `npm run dev`.
 
@@ -48,6 +55,17 @@ Offhand is an AI paperwork service. The AI reads a document, checks it against t
 - **Home page headline:** the hero fills the whole screen, as Kanishk asked, so the size of the headline is worked out for the words it has now. After changing them in `app/page.js`, change the two `cqi` numbers under "home hero" in `site.css`. The note there says how.
 - **Colours:** the `:root` block at the top of `site.css`. **Fonts:** `app/layout.js`.
 - In headings, `<mark>` is the yellow highlighter and `<em>` is the accent colour.
+
+## The custom side
+
+- Everything in `custom.css` is inside `.custom`, and `app/styles.css` wipes the paperwork styles off anything in there. So a change on one side can't break the other. Keep new rules inside `.custom { }`.
+- The menu, footer and moving parts come from `components/custom/frame.js`. Pages say what moves with data attributes, explained above `animate()` in `components/custom/motion.js`.
+- The switch makes a still copy of the page you are on, opens the new page under it and lets the ring grow. The animation library only loads for visitors who go near the switch.
+- The four-day assessment is called The 96. It is paid, and the site says so without a price.
+- Client quotes are cut from the full reviews in `content.js`, word for word. Keep it that way.
+- `/custom/start` uses `/api/send` with `form: 'custom'`. It takes an email or a phone number.
+- A new industry: add an entry to `TRADES` in `content-custom.js`. The page, lists, footer and sitemap update themselves.
+- `slide-commit.js` is from React Bits. Keep the licence file next to it.
 
 ## The AI
 

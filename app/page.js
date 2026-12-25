@@ -7,6 +7,7 @@ import { DeskBand } from '@/components/desk-band';
 import { Drawer } from '@/components/parts/drawer';
 import { Hours } from '@/components/parts/hours';
 import { Plug } from '@/components/parts/plug';
+import { SideSwitch } from '@/components/side-switch';
 import { ScrollButton } from '@/components/parts/scroll-button';
 import { Timeline } from '@/components/parts/timeline';
 import { Letters, Seals } from '@/components/vouch';
@@ -21,7 +22,9 @@ export const metadata = {
 export default function Home() {
   return (
     <Page>
-      <section className="hero"><div className="wrap hero-grid">
+      <section className="hero">
+        <div className="side-tab"><span>Not paperwork?</span><SideSwitch side="paperwork" /></div>
+        <div className="wrap hero-grid">
         <div>
           <h1>Hire an <mark>AI hand</mark> for&nbsp;your <em>paperwork.</em></h1>
           <p className="lede">Offhand is AI that reads the quotes, orders, invoices and certificates landing in your inbox. It checks every line against your own prices and rules, then leaves a finished draft on your desk. You look it over and say yes.</p>

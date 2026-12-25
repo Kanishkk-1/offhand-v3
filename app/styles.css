@@ -1,0 +1,17 @@
+/* The two sides of the site keep their styles apart. site.css is the paperwork side. Anything inside .custom starts from a clean sheet,
+   and custom.css, loaded with /custom, then dresses it. Drawings (svg) are left alone, because a reset would wipe their shapes. */
+@layer paperwork, clean;
+@import '../site.css' layer(paperwork);
+
+@layer clean {
+  .custom, .custom *:not(svg, svg *), .custom *::before, .custom *::after { all: revert }
+}
+
+body:has(.custom), body:has(.crossing) { overflow-x: clip }
+
+/* The old side while the ring opens over it: see components/custom/portal.js. It is a still copy, so nothing in it starts again */
+.crossing { position: fixed; inset: 0; z-index: 9000; overflow: hidden; background: #F6F8FC }
+.crossing:has(.custom) { background: #03040A }
+.crossing *, .crossing *::before, .crossing *::after { animation-delay: -90s !important; transition: none !important }
+.crossing-veil { position: fixed; inset: 0; background: #030A3A; opacity: 0 }
+.crossing-ring { position: fixed; inset: 0; z-index: 9001; width: 100%; height: 100%; pointer-events: none }
